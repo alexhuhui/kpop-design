@@ -1,0 +1,112 @@
+/* Alex Works: the home page and the two readers. The designs wall keeps style.css.
+   Paper and Signal Red: cream paper, near-black ink, one red accent.
+   Readers open dark (in the spirit of AO3 Reversi); the toggle switches to paper. */
+:root {
+  --paper: #F2EEE4;
+  --ink: #141414;
+  --red: #C8302A;
+  --bg: var(--paper);
+  --text: var(--ink);
+  --muted: #5e584e;
+  --line: #d8d1c2;
+  --accent: var(--red);
+  --card: #fbf9f4;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "Courier New", Courier, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.reader {
+  --bg: #1f1e1c;
+  --text: #e4ded2;
+  --muted: #a39b8d;
+  --line: #3b3935;
+  --accent: #e2675f;   /* signal red, lifted for contrast on dark */
+  --card: #292826;
+}
+.reader.light {
+  --bg: var(--paper); --text: var(--ink); --muted: #5e584e;
+  --line: #d8d1c2; --accent: var(--red); --card: #fbf9f4;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); }
+body { margin: 0; font: 17px/1.6 var(--sans); min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.1rem 3rem; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* top bar */
+.bar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: .7rem 1.1rem;
+  border-bottom: 1px solid var(--line); }
+.bar__home { font: 700 1.05rem var(--serif); color: var(--text); text-decoration: none; letter-spacing: .02em; }
+.bar__nav { display: flex; gap: 1rem; flex: 1; font-size: .9rem; }
+.bar__nav a { color: var(--muted); text-decoration: none; }
+.bar__nav a:hover { color: var(--accent); }
+.theme { font: inherit; font-size: .85rem; color: var(--text); background: none; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; }
+.foot { text-align: right; padding: 1rem 1.1rem; font-size: .75rem; letter-spacing: .12em;
+  color: var(--muted); border-top: 1px solid var(--line); }
+
+/* shared headings */
+.kicker { margin: 0; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.ep-title { font: 700 2rem/1.15 var(--serif); margin: .3rem 0 1rem; }
+.cover { text-align: center; padding: 1.5rem 0 2rem; }
+.cover__title { font: 700 clamp(2.4rem, 9vw, 4rem)/1 var(--serif); letter-spacing: .3em; margin: .6rem 0 .8rem; padding-left: .3em; }
+.cover__line { color: var(--muted); margin: 0; }
+.cover__poster { width: min(100%, 22rem); height: auto; display: block; margin: 0 auto 1.2rem; border-radius: 4px; }
+
+/* episode list */
+.eps { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.eps a { display: flex; gap: 1rem; align-items: baseline; padding: .75rem .2rem;
+  border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.eps a:hover { color: var(--accent); }
+.num { font: .85rem var(--mono); color: var(--accent); min-width: 1.6rem; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem;
+  padding: .6rem 0; margin: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pager a { text-decoration: none; }
+
+/* screenplay (same class names as the AO3 work skin) */
+.script { font-family: var(--serif); font-size: 1.06rem; line-height: 1.7; }
+.pv-act { font: 700 1rem var(--sans); text-align: center; letter-spacing: .2em; margin: 2.5em 0 1em; }
+.pv-title { text-align: center; letter-spacing: .35em; font-weight: 700; font-size: 1.25em; margin: 2.5em 0; }
+.pv-card { text-align: center; letter-spacing: .1em; font-weight: 700; margin: 2em 0 1em; }
+.pv-scene { font: 700 .95rem var(--mono); text-transform: uppercase; margin: 2.2em 0 .7em;
+  padding-bottom: .2em; border-bottom: 1px solid var(--line); }
+.pv-action { margin: 0 0 .9em; }
+.pv-speech { margin: 1.1em 12%; }
+.pv-speech p { margin: 0 0 .15em; }
+.pv-name { text-align: center; font: .95rem var(--mono); letter-spacing: .05em; font-weight: 700; }
+.pv-paren { text-align: center; font-style: italic; color: var(--muted); }
+.pv-aside { border-left: 3px solid var(--accent); padding-left: .9em; }
+.pv-text { text-align: center; font: italic .95rem var(--mono); border: 1px dashed var(--line);
+  padding: .4em .8em; margin: 1em 15%; }
+.script hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 30%; }
+@media (max-width: 34rem) { .pv-speech { margin: 1em 4%; } .pv-text { margin: 1em 0; } }
+
+/* slide reader */
+.slides img { display: block; width: 100%; height: auto; margin: 0 0 .6rem; border-radius: 4px; background: var(--card); }
+
+/* home */
+.home main { max-width: 64rem; }
+.home__head { padding: 2rem 0 1.5rem; border-bottom: 3px solid var(--ink); }
+.home__name { font: 700 clamp(2.6rem, 10vw, 5rem)/1 var(--serif); margin: .4rem 0; letter-spacing: -.01em; }
+.home__line { margin: 0; color: var(--muted); }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.door { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.3rem 1.2rem 1.1rem;
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; color: var(--ink); text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease; }
+.door:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--red); }
+.door__no { font: .75rem var(--mono); letter-spacing: .14em; color: var(--red); }
+.door__name { font: 700 1.7rem/1.1 var(--serif); margin: 0; }
+.door__what { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+.door__go { font: .8rem var(--mono); letter-spacing: .1em; border-top: 1px dashed var(--ink); padding-top: .6rem; }
+@media (prefers-reduced-motion: reduce) { .door { transition: none; } .door:hover { transform: none; } }
+@media (max-width: 34rem) {
+  .cover__title { font-size: 2.1rem; letter-spacing: .14em; padding-left: .14em; }
+  .bar { gap: .4rem 1rem; }
+  .bar__nav { order: 3; flex-basis: 100%; }
+  .ep-title { font-size: 1.6rem; }
+}
+.theme { margin-left: auto; }
+.poster { display: block; width: min(100%, 26rem); height: auto; margin: 0 auto 1rem; border-radius: 4px; }
+.cover__poster ~ .cover__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

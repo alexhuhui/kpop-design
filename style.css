@@ -1162,3 +1162,9 @@ body.is-locked {
   .search__input,
   input, select, textarea { font-size: 16px; }
 }
+
+/* Alex Works section links above the wall's title. */
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0 0 0.35rem; font-size: 0.85rem; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:first-child { color: var(--text); font-weight: 700; }
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--accent-text); }

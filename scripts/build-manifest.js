@@ -50,6 +50,7 @@ const LABEL_OVERRIDES = {
   'txt-eye-of-the-storm-poker-card': 'Eye of the Storm Poker Card',
   'txt-holding-the-storm-poster': 'Holding the Storm',
   'txt-bank-tv-show-poster': 'TXT Bank',
+  'txt-privileged-series-poster': 'Privileged',
   'txt-stick-with-you-kdrama-ending-credits': 'Stick With You',
   'taehyun-highball': 'Highball',
   'taehyun-cowboy-movie-poster': 'Cowboy Movie Poster',

@@ -287,3 +287,9 @@ new design at squoosh.app *before* its first commit.
 `rulebooks/` holds three portable principle references (UI/UX, Security, Engineering) with no
 project-specific content. Read them for a significant change. Do not treat them as documentation
 of this codebase, and do not edit them.
+
+## Alex Works (writing section)
+
+- `index.html` is the Alex Works home. The designs wall moved to `designs.html` (same folder, so its relative paths still work).
+- `privileged/` and `txt-bank/` are generated static pages, styled by `works.css` + `works.js` (reader theme: dark by default, `#light` in the URL hash, no storage).
+- Rebuild them with `python scripts/build-writing.py "C:/Users/AFFAN/Documents"` (needs python-docx and Pillow; dev only). It reads `Privileged/Episodes/*/*.docx` and the PNG slides in `TXT Bank/Episodes/*/`. TXT Bank episodes with no PNGs are left out. Commit the output; the workflow copies it as is.
