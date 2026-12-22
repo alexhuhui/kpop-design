@@ -83,6 +83,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .script hr { border: 0; border-top: 1px solid var(--line); margin: 2.5em 30%; }
 @media (max-width: 34rem) { .pv-speech { margin: 1em 4%; } .pv-text { margin: 1em 0; } }
 
+/* TXT Bank: a wide gap before each scene, so a punchline isn't on screen with its set-up */
+.bank .pv-scene { margin-top: 5.5em; }
+.bank .pv-act + .pv-scene { margin-top: 1em; }
+.alt { margin: 0 0 .6rem; font: .9rem var(--sans); }
+
 /* slide reader */
 .slides img { display: block; width: 100%; height: auto; margin: 0 0 .6rem; border-radius: 4px; background: var(--card); }
 
@@ -110,3 +115,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .theme { margin-left: auto; }
 .poster { display: block; width: min(100%, 26rem); height: auto; margin: 0 auto 1rem; border-radius: 4px; }
 .cover__poster ~ .cover__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Four sections in the bar: let the links wrap whole on a narrow phone. */
+.bar__nav { flex-wrap: wrap; row-gap: .3rem; }
+.bar__nav a { white-space: nowrap; }

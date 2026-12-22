@@ -46,8 +46,8 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp index.html designs.html works.css works.js style.css app.js sw.js designs.json .nojekyll _site/
-          cp -r privileged txt-bank _site/
+          cp index.html designs.html writing.html works.css works.js style.css app.js sw.js designs.json .nojekyll _site/
+          cp -r privileged txt-bank natural-causes _site/
           mkdir -p _site/images
           cp -r images/_derived _site/images/_derived
 
