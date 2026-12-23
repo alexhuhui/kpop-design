@@ -1,7 +1,7 @@
 """Builds the writing pages: writing.html (the list), privileged/, txt-bank/ and natural-causes/.
 
 Run from the repo root, on the machine that holds the source folders:
-    python scripts/build-writing.py "C:/Users/AFFAN/Documents"
+    python scripts/build-writing.py "C:/Users/AFFAN/Documents/Writing"
 
 Needs python-docx and Pillow (pip install python-docx pillow). This is a dev tool only.
 The pages it writes are plain static HTML with no dependency, and they are committed,
@@ -20,7 +20,7 @@ from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from PIL import Image
 
-DOCS = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/Documents')
+DOCS = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/Documents/Writing')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CREDIT = 'design by ALEX ANAKONDAK'
 TXTBANK_THROUGH = 4   # last TXT Bank episode shown on the site

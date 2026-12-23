@@ -292,4 +292,4 @@ of this codebase, and do not edit them.
 
 - `index.html` is the Alex Works home. The designs wall moved to `designs.html` (same folder, so its relative paths still work).
 - `privileged/` and `txt-bank/` are generated static pages, styled by `works.css` + `works.js` (reader theme: dark by default, `#light` in the URL hash, no storage).
-- Rebuild them with `python scripts/build-writing.py "C:/Users/AFFAN/Documents"` (needs python-docx and Pillow; dev only). It reads `Privileged/Episodes/*/*.docx` and `TXT Bank/Episodes/*/*.docx`. TXT Bank shows episodes up to `TXTBANK_THROUGH` in the script; raise it to release one. Episodes with PNG slides also get an `epNN-slides.html` page. Commit the output; the workflow copies it as is.
+- Rebuild them with `python scripts/build-writing.py "C:/Users/AFFAN/Documents/Writing"` (needs python-docx and Pillow; dev only). It reads `Privileged/Episodes/*/*.docx` and `TXT Bank/Episodes/*/*.docx`. TXT Bank shows episodes up to `TXTBANK_THROUGH` in the script; raise it to release one. Episodes with PNG slides also get an `epNN-slides.html` page. Commit the output; the workflow copies it as is.
